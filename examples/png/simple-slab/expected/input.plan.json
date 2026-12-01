@@ -1,0 +1,13 @@
+{
+  "axisDepthMm": 40.0,
+  "barCount": 26,
+  "barDiameterMm": 20.0,
+  "barSurfaceAboveTopFaceMm": 10.0,
+  "hookApexFromFaceMm": 40.0,
+  "hookRiseMm": 180.0,
+  "lastRowMm": 3885.0,
+  "lastRowPitchMm": 170.0,
+  "rowCount": 26,
+  "straightEndFromFarFaceMm": 130.0,
+  "straightStartMm": 130.0
+}

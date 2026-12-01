@@ -33,6 +33,13 @@ run_example() {
 
   cp "${work_input%.*}.result.json" "${expected_dir}/input.result.json"
   cp "${work_input%.*}.schedule.csv" "${expected_dir}/input.schedule.csv"
+
+  # The renderer reads the IFC and the verification cells, which stay in the
+  # work folder. Only the figures it derives are kept, because the pages quote
+  # them and tools/ci/verify_readme_figures.py holds them to this file.
+  python tools/examples/render_plan.py "${work_input%.*}" "${work}/plan.svg" >/dev/null
+  cp "${work_input%.*}.plan.json" "${expected_dir}/input.plan.json"
+
   rm -rf "${work}"
 }
 

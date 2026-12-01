@@ -71,7 +71,7 @@ flowchart LR
 
 The five commands under [Quick start](#quick-start): **473/473 tests passing**.
 
-Fifteen figures on this page are read out of the run that produced them, not typed here. `tools/ci/verify_readme_figures.py` fails the build if one drifts. Every claim, its source and the command that reproduces it: [CLAIMS_REGISTRY.md](CLAIMS_REGISTRY.md).
+Every figure on this page is read out of the run that produced it, not typed here — twenty-two of them, from the report the run wrote and the geometry the plan renderer takes off the IFC. `tools/ci/verify_readme_figures.py` fails the build if one drifts. Each claim, its source and the command that reproduces it: [CLAIMS_REGISTRY.md](CLAIMS_REGISTRY.md).
 
 | | |
 |---|---|
@@ -168,7 +168,7 @@ On simple-slab the area figures are `edgeDevelopmentAreaM2` 5.46, `realDeficitAr
 
 Regenerate snapshots with `tools/examples/generate_expected_outputs.ps1` or `.sh`. A changed figure is explained in the pull request.
 
-Draw the plan of any run with `python tools/examples/render_plan.py <folder>/input out.svg`. It reads the IFC, the verification cells, and the report that the run wrote into that folder.
+Draw the plan of any run with `python tools/examples/render_plan.py <folder>/input out.svg`. It reads the IFC, the verification cells, and the report that the run wrote into that folder. Beside the SVG it writes `input.plan.json`: the figures it derives from the bar axes, which this page quotes and CI holds it to.
 
 ## Optional ML lane
 

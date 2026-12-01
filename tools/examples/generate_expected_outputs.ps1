@@ -36,6 +36,13 @@ try {
 
       Copy-Item ([System.IO.Path]::ChangeExtension($workInput, ".result.json")) (Join-Path $expectedDir "input.result.json") -Force
       Copy-Item ([System.IO.Path]::ChangeExtension($workInput, ".schedule.csv")) (Join-Path $expectedDir "input.schedule.csv") -Force
+
+      # The renderer reads the IFC and the verification cells, which stay in the
+      # work folder. Only the figures it derives are kept, because the pages
+      # quote them and tools/ci/verify_readme_figures.py holds them to this file.
+      $stem = [System.IO.Path]::Combine([System.IO.Path]::GetDirectoryName($workInput), [System.IO.Path]::GetFileNameWithoutExtension($workInput))
+      python tools/examples/render_plan.py $stem (Join-Path $work "plan.svg") | Out-Null
+      Copy-Item ([System.IO.Path]::ChangeExtension($workInput, ".plan.json")) (Join-Path $expectedDir "input.plan.json") -Force
     }
     finally {
       Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
