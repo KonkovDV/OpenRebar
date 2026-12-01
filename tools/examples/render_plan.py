@@ -7,6 +7,11 @@ Bars are the swept-disk directrices projected onto the slab plane. Cells are
 the under-reinforced cells, merged into rows. A ring marks each hard clash
 that is in the plan. hookOutsideConcrete leaves through the top face, so it
 is not drawn.
+
+Beside the SVG it writes input.plan.json: the figures this file derives from
+the directrices, which the public pages quote and
+tools/ci/verify_readme_figures.py holds them to. Nothing else computes them,
+which is why they are written down rather than left in the drawing.
 """
 
 from __future__ import annotations
@@ -150,8 +155,14 @@ def curve_points(ents, ref):
     raise ValueError(f"unsupported directrix {kind}")
 
 
-def bar_paths(ents):
-    paths = []
+def bar_directrices(ents):
+    """Every bar axis in world millimetres, in three dimensions.
+
+    ``bar_paths`` drops z because the plan is flat. The derived figures need it:
+    the straight run sits at the axis depth, and a hook leaves through the top
+    face.
+    """
+    bars = []
     for key, (kind, args) in ents.items():
         if kind != "IFCREINFORCINGBAR":
             continue
@@ -167,9 +178,55 @@ def bar_paths(ents):
                 world = []
                 for p in curve_points(ents, item_args[0]):
                     w = [origin[i] + x[i] * p[0] + y[i] * p[1] + z[i] * p[2] for i in range(3)]
-                    world.append((w[0] * 1000.0, w[1] * 1000.0))
-                paths.append((diameter, world))
-    return paths
+                    world.append(tuple(round(v * 1000.0, 3) for v in w))
+                bars.append((diameter, world))
+    return bars
+
+
+def derived_figures(ents, report) -> dict:
+    """The figures the public pages quote about the house slab.
+
+    Read off the directrices rather than recomputed from the rules, so a change
+    in the rules shows up here as a changed figure.
+    """
+    bars = bar_directrices(ents)
+    if not bars:
+        raise SystemExit("no reinforcing bars in the IFC")
+
+    slab = report["slab"]
+    thickness = float(slab["thicknessMm"])
+    span = float(slab["boundingBox"]["width"])
+
+    rows = sorted({round(p[1], 1) for _, pts in bars for p in pts})
+    diameter = bars[0][0]
+
+    # The straight run lies at the shallowest depth the axes reach; a hook rises
+    # from it and ends at the top face, so it is the only part at that depth.
+    depth = min(p[2] for _, pts in bars for p in pts)
+    flat = [p[0] for _, pts in bars for p in pts if abs(p[2] - depth) < 1e-6]
+    apex_z = max(p[2] for _, pts in bars for p in pts)
+    # The closest the axis comes to a face is the crown of the hook.
+    apex_x = min(p[0] for _, pts in bars for p in pts)
+
+    figures = {
+        "barCount": len(bars),
+        "barDiameterMm": round(diameter, 3),
+        "rowCount": len(rows),
+        "lastRowMm": rows[-1],
+        "lastRowPitchMm": round(rows[-1] - rows[-2], 3) if len(rows) > 1 else None,
+        "straightStartMm": round(min(flat), 3),
+        "straightEndFromFarFaceMm": round(span - max(flat), 3),
+        "axisDepthMm": round(depth, 3),
+        "hookApexFromFaceMm": round(apex_x, 3),
+        "hookRiseMm": round(apex_z - depth, 3),
+        "barSurfaceAboveTopFaceMm": round(apex_z + diameter / 2.0 - thickness, 3),
+    }
+    return figures
+
+
+def bar_paths(ents):
+    """The same axes flattened onto the slab plane, which is all the plan needs."""
+    return [(d, [(p[0], p[1]) for p in pts]) for d, pts in bar_directrices(ents)]
 
 
 def cell_rows(cells, size):
@@ -248,9 +305,18 @@ def render(run: Path, out_path: Path) -> None:
     )
     lines.append("</svg>")
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+    figures_path = run.with_name(run.name + ".plan.json")
+    figures_path.write_text(
+        json.dumps(derived_figures(ents, report), indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
     edge = sum(1 for c in verification["cells"] if c["status"] != "RealDeficit")
     real = len(verification["cells"]) - edge
     print(f"{len(paths)} bars, {edge} edge cells, {real} deficit cells, {len(hard)} hard clashes -> {out_path}")
+    print(f"derived figures -> {figures_path}")
 
 
 if __name__ == "__main__":

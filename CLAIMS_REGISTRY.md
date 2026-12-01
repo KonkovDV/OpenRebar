@@ -4,20 +4,23 @@ Every figure on [README.md](README.md) and [README.ru.md](README.ru.md), where i
 comes from, and the command that reproduces it. A reader who doubts a number on the
 public pages should be able to settle it here without reading the code.
 
-Two tiers. **Checked** figures are asserted against their artifact on every CI run, so
-they cannot drift from the run they describe. **Reproduced** figures are not asserted
-yet; the command that regenerates them is named instead.
+Every figure on the pages is asserted against its artifact on every CI run. None is left
+to a reader's trust, and none to a maintainer's memory.
 
-The source of truth for the house slab is the golden report of one run,
-`examples/dxf/simple-slab/expected/input.result.json`. The pages describe that run and
-nothing else.
+The house slab has two sources of truth, both golden files of one run:
+`examples/dxf/simple-slab/expected/input.result.json`, what the run reported, and
+`examples/dxf/simple-slab/expected/input.plan.json`, what the plan renderer derives from
+the IFC directrices. Both are written by
+`tools/examples/generate_expected_outputs.sh`. The pages describe that run and nothing
+else.
 
 ## Checked on every run
 
-`python tools/ci/verify_readme_figures.py` reads each value out of the artifact,
-renders it the way each page writes it, and fails if the page disagrees. Fifteen
-figures, both pages. The Russian page uses a decimal comma and spells the design code
-in Cyrillic; both renderings are declared in the script rather than left to a reader.
+`python tools/ci/verify_readme_figures.py` reads each value out of its artifact,
+renders it the way each page writes it, and fails if the page disagrees.
+Twenty-two figures, both pages. The Russian page uses a decimal comma and spells the
+design code in Cyrillic; both renderings are declared in the script rather than left to a
+reader.
 
 | Figure | Value | Source | Path |
 |---|---|---|---|
@@ -35,9 +38,27 @@ in Cyrillic; both renderings are declared in the script rather than left to a re
 | Report contract | `OpenRebar.reinforcement.report.v2` | golden report | `contractId` |
 | Design code | SP 63.13330.2018 | golden report | `normativeProfile.designCode` |
 | Tables version | `ru.sp63.2018.tables.v3` | golden report | `normativeProfile.tablesVersion` |
+| Slab width | 4000 mm | golden report | `slab.boundingBox.height` |
 | Pixel ceiling | 25 million | source constant | `PngIsolineParser.MaxImagePixels` |
 
-Reproduce the artifact itself:
+These six are geometry no report field holds. The plan renderer reads them off the bar
+axes in the IFC, which is why they are written to a file rather than left in the drawing:
+
+| Figure | Value | Source | Path |
+|---|---|---|---|
+| Straight run starts | 130 mm | golden plan | `straightStartMm` |
+| Straight run ends, from the far face | 130 mm | golden plan | `straightEndFromFarFaceMm` |
+| Hook crown, from the face | 40 mm | golden plan | `hookApexFromFaceMm` |
+| Last row | 3885 mm | golden plan | `lastRowMm` |
+| Pitch to the row before it | 170 mm | golden plan | `lastRowPitchMm` |
+| Hook rise above the axis | 180 mm | golden plan | `hookRiseMm` |
+| Bar surface above the top face | 10 mm | golden plan | `barSurfaceAboveTopFaceMm` |
+
+`input.plan.json` is byte-identical between runs, because it holds geometry and no
+timing. That is why it is safe as a golden where the full report is not: a rerun of the
+report moves `generatedAtUtc` and the stage durations, and nothing else.
+
+Reproduce the artifacts themselves:
 
 ```bash
 tools/examples/generate_expected_outputs.sh
@@ -54,24 +75,15 @@ it comes from a run rather than from a file in the tree:
 python tools/ci/verify_readme_regression_claim.py
 ```
 
-## Reproduced, not yet checked
+Redraw the plan, which rewrites the derived figures beside the SVG:
 
-These are geometry the plan renderer derives from the IFC and the verification cells.
-They are reproducible on demand but not asserted, because the renderer is the only
-thing that computes them and it is not a CI gate.
+```bash
+python tools/examples/render_plan.py examples/dxf/simple-slab/input out.svg
+```
 
-| Figure | Value | Reproduce with |
-|---|---|---|
-| Straight bar stops short of a free face | 130 mm | `python tools/examples/render_plan.py examples/dxf/simple-slab/input out.svg` |
-| Hook crown on the cover line | 40 mm | the same command |
-| Last row position | 3885 mm | the same command |
-| Gap to the row before it | 170 mm | the same command |
-| Bar surface crosses the top face | 10 mm | the same command |
-| Slab width | 4000 mm | `slab.boundingBox.height` in the golden report |
-
-Worth closing: the first five would move to the checked tier if the renderer wrote its
-derived figures beside the SVG, the way the run writes `*.verification.json`. Then the
-page would have no unasserted number on it.
+The renderer needs `input.reinforcement.ifc` and `input.verification.json`, which a run
+writes beside the input and which are not committed. Run the CLI first, or use the
+generator above, which does both in a work folder and keeps only the derived figures.
 
 ## Claims that are not figures
 

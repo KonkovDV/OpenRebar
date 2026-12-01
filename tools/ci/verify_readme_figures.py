@@ -12,6 +12,8 @@ Sources:
 * `examples/dxf/simple-slab/expected/input.result.json` — the golden report of
   the run both pages describe. Regenerate it with
   `tools/examples/generate_expected_outputs.sh`.
+* `examples/dxf/simple-slab/expected/input.plan.json` — the figures the plan
+  renderer derives from the IFC directrices. Written by the same generator.
 * `src/OpenRebar.Infrastructure/ImageProcessing/PngIsolineParser.cs` — the pixel
   ceiling, read from the constant rather than from a comment about it.
 
@@ -30,7 +32,9 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
-REPORT = ROOT / "examples" / "dxf" / "simple-slab" / "expected" / "input.result.json"
+EXAMPLE = ROOT / "examples" / "dxf" / "simple-slab" / "expected"
+REPORT = EXAMPLE / "input.result.json"
+PLAN = EXAMPLE / "input.plan.json"
 PARSER = (
     ROOT
     / "src"
@@ -85,7 +89,14 @@ def _comma(text: str) -> str:
     return text.replace(".", ",")
 
 
-def build_claims(report: dict[str, Any], max_pixels: int) -> list[Claim]:
+def _mm(value: float) -> str:
+    """Whole millimetres, the way both pages write a length."""
+    return f"{value:g}"
+
+
+def build_claims(
+    report: dict[str, Any], plan: dict[str, Any], max_pixels: int
+) -> list[Claim]:
     zone = _dig(report, "zones[0]")
     slab = report["slab"]
     check = report["verification"]
@@ -131,6 +142,34 @@ def build_claims(report: dict[str, Any], max_pixels: int) -> list[Claim]:
               "tables", "таблицы"),
         Claim("png.maxImagePixels", f"{millions} million pixels", "frame",
               "Кадр", value_ru=f"{millions} миллионов пикселей"),
+
+        # Slab width, read off the same box as the span.
+        Claim("slab.widthMm", f"{slab['boundingBox']['height']:g} mm",
+              "6000 by", "6000 на",
+              value_ru=f"{slab['boundingBox']['height']:g} мм"),
+
+        # Geometry the renderer derives from the IFC directrices. Before
+        # `input.plan.json` these five were the only figures on the pages with
+        # nothing behind them.
+        Claim("plan.straightStartMm", f"{_mm(plan['straightStartMm'])} mm",
+              "stops", "кончается",
+              value_ru=f"{_mm(plan['straightStartMm'])} мм"),
+        Claim("plan.hookApexFromFaceMm", f"{_mm(plan['hookApexFromFaceMm'])} mm in",
+              "cover line", "линию защитного слоя",
+              value_ru=f"в {_mm(plan['hookApexFromFaceMm'])} мм"),
+        Claim("plan.lastRowMm", f"{_mm(plan['lastRowMm'])} mm",
+              "last row", "Последний ряд",
+              value_ru=f"{_mm(plan['lastRowMm'])} мм"),
+        Claim("plan.lastRowPitchMm", f"{_mm(plan['lastRowPitchMm'])} mm",
+              f"{_mm(plan['lastRowMm'])} mm,", f"{_mm(plan['lastRowMm'])} мм,",
+              value_ru=f"{_mm(plan['lastRowPitchMm'])} мм"),
+        Claim("plan.hookRiseMm", f"{_mm(plan['hookRiseMm'])} mm",
+              "semicircle rises", "поднимается на",
+              value_ru=f"{_mm(plan['hookRiseMm'])} мм"),
+        Claim("plan.barSurfaceAboveTopFaceMm",
+              f"{_mm(plan['barSurfaceAboveTopFaceMm'])} mm",
+              "crosses the top face by", "выходит из верхней грани на",
+              value_ru=f"{_mm(plan['barSurfaceAboveTopFaceMm'])} мм"),
     ]
 
 
@@ -174,11 +213,16 @@ def check(claims: list[Claim]) -> list[str]:
 
 
 def main() -> int:
-    if not REPORT.exists():
-        print(f"BLOCKED: {REPORT.relative_to(ROOT)} is missing")
-        return 1
+    for path in (REPORT, PLAN):
+        if not path.exists():
+            print(f"BLOCKED: {path.relative_to(ROOT)} is missing")
+            print("Regenerate it with tools/examples/generate_expected_outputs.sh")
+            return 1
     report = json.loads(REPORT.read_text(encoding="utf-8"))
-    claims = build_claims(report, read_max_pixels(PARSER.read_text(encoding="utf-8")))
+    plan = json.loads(PLAN.read_text(encoding="utf-8"))
+    claims = build_claims(
+        report, plan, read_max_pixels(PARSER.read_text(encoding="utf-8"))
+    )
 
     failures = check(claims)
     if failures:
