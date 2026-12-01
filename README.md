@@ -71,6 +71,8 @@ flowchart LR
 
 The five commands under [Quick start](#quick-start): **473/473 tests passing**.
 
+Fifteen figures on this page are read out of the run that produced them, not typed here. `tools/ci/verify_readme_figures.py` fails the build if one drifts. Every claim, its source and the command that reproduces it: [CLAIMS_REGISTRY.md](CLAIMS_REGISTRY.md).
+
 | | |
 |---|---|
 | Report | `schemaVersion` 2.1.0, contract `OpenRebar.reinforcement.report.v2`. Unknown fields are rejected |
@@ -187,6 +189,8 @@ Copy `addin/RevitNet8` next to the `net8.0-windows` build, or `addin/RevitNet10`
 
 NuGet restore is locked. The ML lane installs `ml/requirements.locked.txt` with hashes. Scorecard runs on `main`. A release builds an SBOM and attests it against the CLI archive.
 
+The ML lane carries no advisory at high or above. It holds no suppression list either: the rows that one used to cover were closed by moving the pins, pillow to 13.0.0 and certifi to 2026.11.20, so the list went rather than grew. ImageSharp is the one package held back, at 3.1.12, because the 3.x release that patches it asks for a licence — the reachable paths and the two ways out are in [docs/agent/plans/2026-12-01-imagesharp-audit.md](docs/agent/plans/2026-12-01-imagesharp-audit.md). The gate that holds that line is `tools/ci/check_dotnet_vulnerabilities.py`, pinned to that package at that version, and a suppression in the build props does not clear it.
+
 ## Documents
 
 - [docs/README.md](docs/README.md) — map
@@ -198,6 +202,7 @@ NuGet restore is locked. The ML lane installs `ml/requirements.locked.txt` with 
 - [docs/AUDIT_2026-10-20.md](docs/AUDIT_2026-10-20.md)
 - [docs/brand/openrebar-brand-sheet.jpg](docs/brand/openrebar-brand-sheet.jpg)
 - [docs/OPENREBAR_AGENT_PLAN_r10_2026_10_14.md](docs/OPENREBAR_AGENT_PLAN_r10_2026_10_14.md)
+- [CLAIMS_REGISTRY.md](CLAIMS_REGISTRY.md) — claim, source, command
 - [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CITATION.cff](CITATION.cff)
 
 ## License

@@ -71,6 +71,8 @@ flowchart LR
 
 Пять команд из раздела [Быстрый старт](#быстрый-старт): **473/473 тестов проходят**.
 
+Пятнадцать цифр на этой странице читаются из прогона, который их произвёл, а не набраны здесь. `tools/ci/verify_readme_figures.py` валит сборку, если одна разошлась. Каждое утверждение, его источник и команда, которая его воспроизводит: [CLAIMS_REGISTRY.md](CLAIMS_REGISTRY.md).
+
 | | |
 |---|---|
 | Отчёт | `schemaVersion` 2.1.0, контракт `OpenRebar.reinforcement.report.v2`. Неизвестные поля отвергаются |
@@ -187,6 +189,8 @@ CI ставит этот lock с хэшами на Python 3.11. PNG читает
 
 Восстановление NuGet идёт по lock-файлу. Ветка ML ставит `ml/requirements.locked.txt` с хэшами. Scorecard запускается на `main`. Релиз собирает SBOM и связывает его с архивом CLI.
 
+В ветке ML нет ни одного advisory уровня high и выше. Списка подавлений в ней тоже нет: строки, которые он закрывал, сняли сдвигом пинов — pillow на 13.0.0 и certifi на 2026.11.20, — поэтому список ушёл, а не разросся. Задержан один пакет, ImageSharp на 3.1.12: релиз ветки 3.x, который его исправляет, просит лицензию. Достижимые пути и два выхода — в [docs/agent/plans/2026-12-01-imagesharp-audit.md](docs/agent/plans/2026-12-01-imagesharp-audit.md). Держит эту линию `tools/ci/check_dotnet_vulnerabilities.py`, привязанный к этому пакету в этой версии, и подавление в build props его не снимает.
+
 ## Документы
 
 - [docs/README.md](docs/README.md) — карта
@@ -198,6 +202,7 @@ CI ставит этот lock с хэшами на Python 3.11. PNG читает
 - [docs/AUDIT_2026-10-20.md](docs/AUDIT_2026-10-20.md)
 - [docs/brand/openrebar-brand-sheet.jpg](docs/brand/openrebar-brand-sheet.jpg)
 - [docs/OPENREBAR_AGENT_PLAN_r10_2026_10_14.md](docs/OPENREBAR_AGENT_PLAN_r10_2026_10_14.md)
+- [CLAIMS_REGISTRY.md](CLAIMS_REGISTRY.md) — утверждение, источник, команда
 - [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CITATION.cff](CITATION.cff)
 
 ## Лицензия
