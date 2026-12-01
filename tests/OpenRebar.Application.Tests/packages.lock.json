@@ -63,8 +63,8 @@
       },
       "Highs.Native": {
         "type": "Transitive",
-        "resolved": "1.14.0",
-        "contentHash": "6MqHvP4vR/Uqtn06RNiJwYeAacncm/YQpytl4RqBZbAyaJbK5zEqVi4acR2ZQsOWeZTRcXaNa0FjauRnpuOgOA=="
+        "resolved": "1.15.1",
+        "contentHash": "bQgr69gbgGJbLn+Lc6Yhx7gt2Gkc97kHkJ+A5XuidcWkH+lxmb7YS7ivxHiGomA0CZybF8SzwCUpaMMLRYvNBA=="
       },
       "Microsoft.CodeCoverage": {
         "type": "Transitive",
@@ -200,86 +200,86 @@
       },
       "Xbim.Common": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "kAeETKbCsBVk9CASnnnztUH6Aa0dunPCm/UObdyVZTvHj3bHeLDru3obEm4uOy2Axv10wBy2flxoOYtVAZYCNQ==",
+        "resolved": "6.1.605",
+        "contentHash": "qa0UuuVYdo2ZK04T+3GKDfGsMBYbc/NUsCIljBG4Vms6P8EicrEfPvTaHXhddT96sFPZNOg8RWcqdPLZxJNdpA==",
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection": "8.0.0",
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.0"
+          "Microsoft.Extensions.DependencyInjection": "10.0.9",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.9"
         }
       },
       "Xbim.Essentials": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "rWztxX8UDFQhtv9vkGxItsZvfZN+fVgxnTXzhLVpNNyFFwKgrQagUjFvdKW0w7P4GMiWdzQUgaLqHNra96CQuQ==",
+        "resolved": "6.1.605",
+        "contentHash": "Upb7VgDF1H3tbKyW1UUZx6WUOvMghXEXQAxuGhqB070JoR1Mm5U3GZ/BD9vHGp7g0/4rB03RVAFw2K/WrT1rxw==",
         "dependencies": {
-          "Xbim.Common": "6.0.587",
-          "Xbim.IO.Esent": "6.0.587",
-          "Xbim.IO.MemoryModel": "6.0.587",
-          "Xbim.Ifc": "6.0.587",
-          "Xbim.Ifc2x3": "6.0.587",
-          "Xbim.Ifc4": "6.0.587",
-          "Xbim.Ifc4x3": "6.0.587"
+          "Xbim.Common": "6.1.605",
+          "Xbim.IO.Esent": "6.1.605",
+          "Xbim.IO.MemoryModel": "6.1.605",
+          "Xbim.Ifc": "6.1.605",
+          "Xbim.Ifc2x3": "6.1.605",
+          "Xbim.Ifc4": "6.1.605",
+          "Xbim.Ifc4x3": "6.1.605"
         }
       },
       "Xbim.Ifc": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "AnUyOQBIu2KJnbrearpaQ02/eTLauZwlxaBMNzstbZ9kjeGD5ExlopFs5gWJftubDHGUjlnjEwrh0gfMJ9DN2Q==",
+        "resolved": "6.1.605",
+        "contentHash": "iKXo1VIHypjkXs/CDshp1/SHpEG0dY8J/BXHDXysstyPnMapWrQbTOkQG2BmMEgR9mIT/oe8kEsMtV2y1WHR4Q==",
         "dependencies": {
-          "Xbim.Common": "6.0.587",
-          "Xbim.IO.Esent": "6.0.587",
-          "Xbim.IO.MemoryModel": "6.0.587",
-          "Xbim.Ifc2x3": "6.0.587",
-          "Xbim.Ifc4": "6.0.587",
-          "Xbim.Ifc4x3": "6.0.587"
+          "Xbim.Common": "6.1.605",
+          "Xbim.IO.Esent": "6.1.605",
+          "Xbim.IO.MemoryModel": "6.1.605",
+          "Xbim.Ifc2x3": "6.1.605",
+          "Xbim.Ifc4": "6.1.605",
+          "Xbim.Ifc4x3": "6.1.605"
         }
       },
       "Xbim.Ifc2x3": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "70qJtac+RFCeL39o83eFDHKBOttz0NmVWtX0KFzZ/QJkRbjEN2Be2/h93qetwZyfhPNQw5Xis7/gGpD2NW6WAw==",
+        "resolved": "6.1.605",
+        "contentHash": "VcQOJJwwfqZlCgAvrIRIjjEuQjr9QCIS81RZHk0pPRTd28WolArC9+zJH+WkHSxdP/wG2E6M+WJHMnaooIPDKw==",
         "dependencies": {
-          "Xbim.Common": "6.0.587",
-          "Xbim.Ifc4": "6.0.587"
+          "Xbim.Common": "6.1.605",
+          "Xbim.Ifc4": "6.1.605"
         }
       },
       "Xbim.Ifc4": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "CT7+nawg/jcEsNA50IMIxhNpB7+HQ0fI4LY9iWW9hxNLn9QecEUWiiEbzlfZ070Ok6WiDh9UEzeNMmxeEI3cQg==",
+        "resolved": "6.1.605",
+        "contentHash": "8EhNHshmIWkgu+gkPNfxmEuM/TY11tVUXNb8/lLnf64Wk8NzAS209VEvaoTEd2SjR65SEmzLf+8J2TUgrnyFBA==",
         "dependencies": {
-          "Xbim.Common": "6.0.587"
+          "Xbim.Common": "6.1.605"
         }
       },
       "Xbim.Ifc4x3": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "P/iLAKFQDEn5oQpkIIeYQ7hgTz7+E+rVFdBRaiFEBsGgpX0fMdlTyNYJHcSK2eeP/vgyC3lVtOnl0q/TOPP7WQ==",
+        "resolved": "6.1.605",
+        "contentHash": "tj0Wzf+DPKZVOEMePMO7GiGeA0jIIOO4IgBkVgm8QGTBwTLLRiUi2/EZiZ/Ab1/11w6KGkLb1cpFUUbuHsxiAw==",
         "dependencies": {
-          "Xbim.Common": "6.0.587",
-          "Xbim.Ifc4": "6.0.587"
+          "Xbim.Common": "6.1.605",
+          "Xbim.Ifc4": "6.1.605"
         }
       },
       "Xbim.IO.Esent": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "LWWEOZRPNwEgsoCZ1hR+JYCJpylMdM5U66qZiWVbGM4v3sGBXxmexGA26MDWfh+ws3ZCTTbdFXfjSoDcg73alw==",
+        "resolved": "6.1.605",
+        "contentHash": "AdACP6IzhoSEttEtfrBcX/UkYwSRcnAxXv56aZN5xKbycmg4jUbaykQBdGH6NIJQAGHvypHuuhpeCuv+5YS3tQ==",
         "dependencies": {
           "Microsoft.Database.ManagedEsent": "2.0.3",
-          "Microsoft.Extensions.Options": "9.0.3",
-          "Xbim.Common": "6.0.587",
-          "Xbim.IO.MemoryModel": "6.0.587"
+          "Microsoft.Extensions.Options": "10.0.9",
+          "Xbim.Common": "6.1.605",
+          "Xbim.IO.MemoryModel": "6.1.605"
         }
       },
       "Xbim.IO.MemoryModel": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "RjvOEmrZYDGSLK5H/o0e30iqhND3kxJ15malWiHIQ/nwz8HmqyDkmW/Kbube50LSMILYd5lU/TFZ3+C22qScjw==",
+        "resolved": "6.1.605",
+        "contentHash": "aE3HCMMF3HtVdWSNFNYow6Frv4stIKMrXv4cwXOH0bL5m1cvqQi50tetOjrmLui/Ogf9/5YZ70lQBFa5tJ214w==",
         "dependencies": {
-          "Xbim.Common": "6.0.587",
-          "Xbim.Ifc2x3": "6.0.587",
-          "Xbim.Ifc4": "6.0.587",
-          "Xbim.Ifc4x3": "6.0.587"
+          "Xbim.Common": "6.1.605",
+          "Xbim.Ifc2x3": "6.1.605",
+          "Xbim.Ifc4": "6.1.605",
+          "Xbim.Ifc4x3": "6.1.605"
         }
       },
       "xunit.abstractions": {
@@ -335,7 +335,7 @@
       "openrebar.infrastructure": {
         "type": "Project",
         "dependencies": {
-          "Highs.Native": "[1.14.0, )",
+          "Highs.Native": "[1.15.1, )",
           "IxMilia.Dxf": "[0.8.4, )",
           "Microsoft.Extensions.DependencyInjection": "[10.0.13, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.13, )",
@@ -345,7 +345,7 @@
           "OpenRebar.Application": "[1.0.0, )",
           "OpenRebar.Domain": "[1.0.0, )",
           "SixLabors.ImageSharp": "[3.1.12, )",
-          "Xbim.Essentials": "[6.0.587, )"
+          "Xbim.Essentials": "[6.1.605, )"
         }
       }
     },
@@ -411,8 +411,8 @@
       },
       "Highs.Native": {
         "type": "Transitive",
-        "resolved": "1.14.0",
-        "contentHash": "6MqHvP4vR/Uqtn06RNiJwYeAacncm/YQpytl4RqBZbAyaJbK5zEqVi4acR2ZQsOWeZTRcXaNa0FjauRnpuOgOA=="
+        "resolved": "1.15.1",
+        "contentHash": "bQgr69gbgGJbLn+Lc6Yhx7gt2Gkc97kHkJ+A5XuidcWkH+lxmb7YS7ivxHiGomA0CZybF8SzwCUpaMMLRYvNBA=="
       },
       "Microsoft.CodeCoverage": {
         "type": "Transitive",
@@ -533,8 +533,8 @@
       },
       "System.IO.Pipelines": {
         "type": "Transitive",
-        "resolved": "10.0.13",
-        "contentHash": "KyPO1f2rgg2GK211d0khYeqWtVsV8Veu/3dvl9V+vml9uLVc9AkxfQg7ay3fi0Nfznf6LNltPSe06VefT+hLVA=="
+        "resolved": "10.0.14",
+        "contentHash": "pLVClkIC4XfXhcOQXNtNDJl5LYJOS4XAQAdzbqF8rj6sk2zdXO/5uikBsZqgqnAAb07z9Fmtu0sMj3TwEiBtIw=="
       },
       "System.Security.Cryptography.ProtectedData": {
         "type": "Transitive",
@@ -551,16 +551,16 @@
       },
       "System.Text.Encodings.Web": {
         "type": "Transitive",
-        "resolved": "10.0.13",
-        "contentHash": "rNYrJlPi22TM3PhkWdgB0jPYw/umbURQWlu1kg1nbsu3wP6LHsCBdG7NOG3Jf/8/CaC7WjE7tSH+TiQepPbOVQ=="
+        "resolved": "10.0.14",
+        "contentHash": "+aDpFLtsHyft9ZVx9pZQ9MILqwrr8LK1te1L39VMKQYhoYDbs+RUqBhCT3Zydb5ymi2Buo4Cn+3Wi208IxD6rw=="
       },
       "System.Text.Json": {
         "type": "Transitive",
-        "resolved": "10.0.13",
-        "contentHash": "IjBLCOgNyv48I7G69EWDUalJ0mVHyZdiH1drbPrNsQRJssvjmGVn0Q/CoZSG1RGUCCCgpdiQbZI4i9Z6Q5jnWQ==",
+        "resolved": "10.0.14",
+        "contentHash": "JSSLGJTJJDvS76VnLdY1X289rFcHuYApk7QGw0hCoP5wVR1mk7BvJbOYxQLXq4x1qK/Ml9OHa/AKaAbBVCfSSQ==",
         "dependencies": {
-          "System.IO.Pipelines": "10.0.13",
-          "System.Text.Encodings.Web": "10.0.13"
+          "System.IO.Pipelines": "10.0.14",
+          "System.Text.Encodings.Web": "10.0.14"
         }
       },
       "System.Windows.Extensions": {
@@ -573,86 +573,86 @@
       },
       "Xbim.Common": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "kAeETKbCsBVk9CASnnnztUH6Aa0dunPCm/UObdyVZTvHj3bHeLDru3obEm4uOy2Axv10wBy2flxoOYtVAZYCNQ==",
+        "resolved": "6.1.605",
+        "contentHash": "qa0UuuVYdo2ZK04T+3GKDfGsMBYbc/NUsCIljBG4Vms6P8EicrEfPvTaHXhddT96sFPZNOg8RWcqdPLZxJNdpA==",
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection": "8.0.0",
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.0"
+          "Microsoft.Extensions.DependencyInjection": "8.0.1",
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.3"
         }
       },
       "Xbim.Essentials": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "rWztxX8UDFQhtv9vkGxItsZvfZN+fVgxnTXzhLVpNNyFFwKgrQagUjFvdKW0w7P4GMiWdzQUgaLqHNra96CQuQ==",
+        "resolved": "6.1.605",
+        "contentHash": "Upb7VgDF1H3tbKyW1UUZx6WUOvMghXEXQAxuGhqB070JoR1Mm5U3GZ/BD9vHGp7g0/4rB03RVAFw2K/WrT1rxw==",
         "dependencies": {
-          "Xbim.Common": "6.0.587",
-          "Xbim.IO.Esent": "6.0.587",
-          "Xbim.IO.MemoryModel": "6.0.587",
-          "Xbim.Ifc": "6.0.587",
-          "Xbim.Ifc2x3": "6.0.587",
-          "Xbim.Ifc4": "6.0.587",
-          "Xbim.Ifc4x3": "6.0.587"
+          "Xbim.Common": "6.1.605",
+          "Xbim.IO.Esent": "6.1.605",
+          "Xbim.IO.MemoryModel": "6.1.605",
+          "Xbim.Ifc": "6.1.605",
+          "Xbim.Ifc2x3": "6.1.605",
+          "Xbim.Ifc4": "6.1.605",
+          "Xbim.Ifc4x3": "6.1.605"
         }
       },
       "Xbim.Ifc": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "AnUyOQBIu2KJnbrearpaQ02/eTLauZwlxaBMNzstbZ9kjeGD5ExlopFs5gWJftubDHGUjlnjEwrh0gfMJ9DN2Q==",
+        "resolved": "6.1.605",
+        "contentHash": "iKXo1VIHypjkXs/CDshp1/SHpEG0dY8J/BXHDXysstyPnMapWrQbTOkQG2BmMEgR9mIT/oe8kEsMtV2y1WHR4Q==",
         "dependencies": {
-          "Xbim.Common": "6.0.587",
-          "Xbim.IO.Esent": "6.0.587",
-          "Xbim.IO.MemoryModel": "6.0.587",
-          "Xbim.Ifc2x3": "6.0.587",
-          "Xbim.Ifc4": "6.0.587",
-          "Xbim.Ifc4x3": "6.0.587"
+          "Xbim.Common": "6.1.605",
+          "Xbim.IO.Esent": "6.1.605",
+          "Xbim.IO.MemoryModel": "6.1.605",
+          "Xbim.Ifc2x3": "6.1.605",
+          "Xbim.Ifc4": "6.1.605",
+          "Xbim.Ifc4x3": "6.1.605"
         }
       },
       "Xbim.Ifc2x3": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "70qJtac+RFCeL39o83eFDHKBOttz0NmVWtX0KFzZ/QJkRbjEN2Be2/h93qetwZyfhPNQw5Xis7/gGpD2NW6WAw==",
+        "resolved": "6.1.605",
+        "contentHash": "VcQOJJwwfqZlCgAvrIRIjjEuQjr9QCIS81RZHk0pPRTd28WolArC9+zJH+WkHSxdP/wG2E6M+WJHMnaooIPDKw==",
         "dependencies": {
-          "Xbim.Common": "6.0.587",
-          "Xbim.Ifc4": "6.0.587"
+          "Xbim.Common": "6.1.605",
+          "Xbim.Ifc4": "6.1.605"
         }
       },
       "Xbim.Ifc4": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "CT7+nawg/jcEsNA50IMIxhNpB7+HQ0fI4LY9iWW9hxNLn9QecEUWiiEbzlfZ070Ok6WiDh9UEzeNMmxeEI3cQg==",
+        "resolved": "6.1.605",
+        "contentHash": "8EhNHshmIWkgu+gkPNfxmEuM/TY11tVUXNb8/lLnf64Wk8NzAS209VEvaoTEd2SjR65SEmzLf+8J2TUgrnyFBA==",
         "dependencies": {
-          "Xbim.Common": "6.0.587"
+          "Xbim.Common": "6.1.605"
         }
       },
       "Xbim.Ifc4x3": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "P/iLAKFQDEn5oQpkIIeYQ7hgTz7+E+rVFdBRaiFEBsGgpX0fMdlTyNYJHcSK2eeP/vgyC3lVtOnl0q/TOPP7WQ==",
+        "resolved": "6.1.605",
+        "contentHash": "tj0Wzf+DPKZVOEMePMO7GiGeA0jIIOO4IgBkVgm8QGTBwTLLRiUi2/EZiZ/Ab1/11w6KGkLb1cpFUUbuHsxiAw==",
         "dependencies": {
-          "Xbim.Common": "6.0.587",
-          "Xbim.Ifc4": "6.0.587"
+          "Xbim.Common": "6.1.605",
+          "Xbim.Ifc4": "6.1.605"
         }
       },
       "Xbim.IO.Esent": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "LWWEOZRPNwEgsoCZ1hR+JYCJpylMdM5U66qZiWVbGM4v3sGBXxmexGA26MDWfh+ws3ZCTTbdFXfjSoDcg73alw==",
+        "resolved": "6.1.605",
+        "contentHash": "AdACP6IzhoSEttEtfrBcX/UkYwSRcnAxXv56aZN5xKbycmg4jUbaykQBdGH6NIJQAGHvypHuuhpeCuv+5YS3tQ==",
         "dependencies": {
           "Microsoft.Database.ManagedEsent": "2.0.3",
-          "Microsoft.Extensions.Options": "9.0.3",
-          "Xbim.Common": "6.0.587",
-          "Xbim.IO.MemoryModel": "6.0.587"
+          "Microsoft.Extensions.Options": "10.0.9",
+          "Xbim.Common": "6.1.605",
+          "Xbim.IO.MemoryModel": "6.1.605"
         }
       },
       "Xbim.IO.MemoryModel": {
         "type": "Transitive",
-        "resolved": "6.0.587",
-        "contentHash": "RjvOEmrZYDGSLK5H/o0e30iqhND3kxJ15malWiHIQ/nwz8HmqyDkmW/Kbube50LSMILYd5lU/TFZ3+C22qScjw==",
+        "resolved": "6.1.605",
+        "contentHash": "aE3HCMMF3HtVdWSNFNYow6Frv4stIKMrXv4cwXOH0bL5m1cvqQi50tetOjrmLui/Ogf9/5YZ70lQBFa5tJ214w==",
         "dependencies": {
-          "Xbim.Common": "6.0.587",
-          "Xbim.Ifc2x3": "6.0.587",
-          "Xbim.Ifc4": "6.0.587",
-          "Xbim.Ifc4x3": "6.0.587"
+          "Xbim.Common": "6.1.605",
+          "Xbim.Ifc2x3": "6.1.605",
+          "Xbim.Ifc4": "6.1.605",
+          "Xbim.Ifc4x3": "6.1.605"
         }
       },
       "xunit.abstractions": {
@@ -708,7 +708,7 @@
       "openrebar.infrastructure": {
         "type": "Project",
         "dependencies": {
-          "Highs.Native": "[1.14.0, )",
+          "Highs.Native": "[1.15.1, )",
           "IxMilia.Dxf": "[0.8.4, )",
           "Microsoft.Extensions.DependencyInjection": "[10.0.13, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.13, )",
@@ -718,8 +718,8 @@
           "OpenRebar.Application": "[1.0.0, )",
           "OpenRebar.Domain": "[1.0.0, )",
           "SixLabors.ImageSharp": "[3.1.12, )",
-          "System.Text.Json": "[10.0.13, )",
-          "Xbim.Essentials": "[6.0.587, )"
+          "System.Text.Json": "[10.0.14, )",
+          "Xbim.Essentials": "[6.1.605, )"
         }
       }
     }
