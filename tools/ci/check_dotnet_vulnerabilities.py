@@ -10,14 +10,21 @@ from typing import Any
 
 SEVERITY = {"low": 1, "moderate": 2, "high": 3, "critical": 4}
 
-# ImageSharp 3.1.12 has no patched release. Version 4 needs a license key, so these
-# advisories stay listed and do not fail the high gate. Any other high finding still fails.
+# Every row below names 3.2.0 as patched, but a build against 3.2.0 stops with
+# "Please obtain a license from https://sixlabors.com/pricing/": the paid line starts
+# inside 3.x, not at 4.0. So ImageSharp stays at 3.1.12, these advisories stay listed,
+# and they do not fail the high gate. Any other high finding still fails, and the match
+# below is pinned to this package at this version.
+#
+# Reachability, and what it would take to close it, are in
+# docs/agent/plans/2026-12-01-imagesharp-audit.md.
 ACCEPTED_ADVISORIES = {
     "https://github.com/advisories/GHSA-gwg2-r3hj-4w44",
     "https://github.com/advisories/GHSA-j3p4-wp97-rph4",
     "https://github.com/advisories/GHSA-j9gm-c75j-xc9q",
     "https://github.com/advisories/GHSA-jjfr-hcj7-qf5w",
     "https://github.com/advisories/GHSA-wmxv-xphr-5c9g",
+    "https://github.com/advisories/GHSA-v76p-62qx-wwq2",
 }
 
 
