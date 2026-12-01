@@ -18,6 +18,7 @@ dotnet test tests/OpenRebar.TestCorpus/OpenRebar.TestCorpus.csproj --no-build --
 dotnet test tests/OpenRebar.Application.Tests/OpenRebar.Application.Tests.csproj --no-build --configuration Release -f net8.0 --verbosity normal --logger "trx;LogFileName=test-results.trx"
 dotnet test tests/OpenRebar.Cli.Tests/OpenRebar.Cli.Tests.csproj --no-build --configuration Release -f net10.0 --verbosity normal --logger "trx;LogFileName=test-results.trx"
 python tools/ci/verify_readme_regression_claim.py
+python tools/ci/verify_readme_figures.py
 python tools/ci/verify_agents_md.py
 dotnet test tests/OpenRebar.Domain.Tests/OpenRebar.Domain.Tests.csproj --no-build --configuration Release -f net10.0 --logger "trx;LogFileName=tfm-net10-results.trx"
 dotnet test tests/OpenRebar.Infrastructure.Tests/OpenRebar.Infrastructure.Tests.csproj --no-build --configuration Release -f net10.0 --logger "trx;LogFileName=tfm-net10-results.trx"

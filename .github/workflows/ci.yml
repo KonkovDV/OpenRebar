@@ -66,6 +66,9 @@ jobs:
       - name: Verify README regression claim
         run: python tools/ci/verify_readme_regression_claim.py
 
+      - name: Verify README figures against their artifacts
+        run: python tools/ci/verify_readme_figures.py
+
       - name: Verify AGENTS.md commands
         run: python tools/ci/verify_agents_md.py
 
