@@ -183,6 +183,37 @@ jobs:
         working-directory: ml
         run: pytest tests -q
 
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          # At or above the go directive in the scanner's own go.mod, which is
+          # 1.27.3 for v2.7.1. setup-go sets GOTOOLCHAIN=local, so Go will not
+          # fetch a newer toolchain to cover a version pinned too low here.
+          go-version: "1.27.4"
+
+      - name: Scan the locked requirements for advisories
+        run: |
+          # Built from source, so the module is verified against sum.golang.org,
+          # a public append-only transparency log. The v2.7.1 release publishes no
+          # checksums file, and google/osv-scanner-action is a wrapper that pulls
+          # a tag-pinned container image, so neither offers a digest worth pinning
+          # beside the actionlint one.
+          go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
+          mkdir -p artifacts/python-audit
+          # osv-scanner exits 1 on any finding; the threshold is the gate's call.
+          # A scan that fails writes nothing, and the gate blocks on an empty file.
+          "$(go env GOPATH)/bin/osv-scanner" scan source \
+            --lockfile ml/requirements.locked.txt --format json \
+            > artifacts/python-audit/osv.json || true
+          python tools/ci/check_python_vulnerabilities.py artifacts/python-audit/osv.json --threshold high
+
+      - name: Upload Python audit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: python-audit
+          path: artifacts/python-audit/
+
   benchmark-corpus:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
