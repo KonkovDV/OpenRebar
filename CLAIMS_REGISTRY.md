@@ -94,5 +94,5 @@ generator above, which does both in a work folder and keeps only the derived fig
 | Clause, code and test are traceable | [docs/NORMATIVE_TRACEABILITY.md](docs/NORMATIVE_TRACEABILITY.md) |
 | Restore is locked; the ML lane installs with hashes | `--locked-mode` in CI; `pip install --require-hashes` in `python-smoke` |
 | A release builds an SBOM and attests it | `release.yml`, `anchore/sbom-action` and `actions/attest-build-provenance` |
-| No critical or high advisory in the ML lane | osv-scanner over `ml/requirements.locked.txt`; see [docs/agent/plans/2026-12-01-drop-stale-osv-suppressions.md](docs/agent/plans/2026-12-01-drop-stale-osv-suppressions.md) |
+| No critical or high advisory in the ML lane | `tools/ci/check_python_vulnerabilities.py --threshold high` over an osv-scanner scan of `ml/requirements.locked.txt`, in the `python-smoke` job. Findings below the threshold are printed and kept as the `python-audit` artifact rather than hidden |
 | ImageSharp stays at 3.1.12 | the reason, and what it would take to move, in [docs/agent/plans/2026-12-01-imagesharp-audit.md](docs/agent/plans/2026-12-01-imagesharp-audit.md) |

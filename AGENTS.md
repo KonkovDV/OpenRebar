@@ -37,6 +37,7 @@ dotnet publish src/OpenRebar.Cli/OpenRebar.Cli.csproj --no-build --configuration
 python -m pip install --require-hashes -r ml/requirements.locked.txt
 python ml/scripts/validate_model_manifest.py ml/models/MANIFEST.json
 pytest tests -q
+python tools/ci/check_python_vulnerabilities.py artifacts/python-audit/osv.json --threshold high
 dotnet test tests/OpenRebar.Application.Tests/OpenRebar.Application.Tests.csproj --no-build --configuration Release -f net10.0 --filter FullyQualifiedName~BatchReinforcementCorpusFixtureTests
 ```
 
