@@ -186,7 +186,10 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
         with:
-          go-version: "1.24"
+          # At or above the go directive in the scanner's own go.mod, which is
+          # 1.27.3 for v2.7.1. setup-go sets GOTOOLCHAIN=local, so Go will not
+          # fetch a newer toolchain to cover a version pinned too low here.
+          go-version: "1.27.4"
 
       - name: Scan the locked requirements for advisories
         run: |
