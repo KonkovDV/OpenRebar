@@ -35,7 +35,7 @@ shapely>=2.0,<3.0
 
 # Development and testing
 pytest>=9.2.0,<10
-pytest-asyncio>=1.2,<2
+pytest-asyncio>=1.5.0,<2
 httpx>=0.27,<0.28
 
 # Floors for transitive advisories. The hashed lock must not resolve below them.
