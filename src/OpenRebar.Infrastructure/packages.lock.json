@@ -4,9 +4,9 @@
     "net10.0": {
       "Highs.Native": {
         "type": "Direct",
-        "requested": "[1.15.1, )",
-        "resolved": "1.15.1",
-        "contentHash": "bQgr69gbgGJbLn+Lc6Yhx7gt2Gkc97kHkJ+A5XuidcWkH+lxmb7YS7ivxHiGomA0CZybF8SzwCUpaMMLRYvNBA=="
+        "requested": "[1.16.1, )",
+        "resolved": "1.16.1",
+        "contentHash": "hWK+SqfxROtw8CL1VPRZDQuc59IdK1sceObqJrm7BHUx/Bak5/GjfYJlRbhpakqThtIh3A6zzjpfDeZsqz0M8g=="
       },
       "IxMilia.Dxf": {
         "type": "Direct",
@@ -185,9 +185,9 @@
     "net8.0": {
       "Highs.Native": {
         "type": "Direct",
-        "requested": "[1.15.1, )",
-        "resolved": "1.15.1",
-        "contentHash": "bQgr69gbgGJbLn+Lc6Yhx7gt2Gkc97kHkJ+A5XuidcWkH+lxmb7YS7ivxHiGomA0CZybF8SzwCUpaMMLRYvNBA=="
+        "requested": "[1.16.1, )",
+        "resolved": "1.16.1",
+        "contentHash": "hWK+SqfxROtw8CL1VPRZDQuc59IdK1sceObqJrm7BHUx/Bak5/GjfYJlRbhpakqThtIh3A6zzjpfDeZsqz0M8g=="
       },
       "IxMilia.Dxf": {
         "type": "Direct",
