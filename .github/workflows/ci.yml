@@ -184,7 +184,7 @@ jobs:
         run: pytest tests -q
 
       - name: Set up Go
-        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           # At or above the go directive in the scanner's own go.mod, which is
           # 1.27.3 for v2.7.1. setup-go sets GOTOOLCHAIN=local, so Go will not
